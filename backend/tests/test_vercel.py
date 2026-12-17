@@ -50,7 +50,7 @@ def test_missing_frontend_build_gives_a_clear_message(tmp_path):
 def test_upload_limit_fits_vercel(monkeypatch):
     monkeypatch.delenv("CAREERPROOF_MAX_UPLOAD_MB", raising=False)
     monkeypatch.delenv("VERCEL", raising=False)
-    assert Settings().max_upload_bytes == 4 * 1024 * 1024
+    assert Settings().max_upload_bytes == 12 * 1024 * 1024
     monkeypatch.setenv("CAREERPROOF_MAX_UPLOAD_MB", "10")
     assert Settings().max_upload_bytes == 10 * 1024 * 1024
     monkeypatch.setenv("VERCEL", "1")

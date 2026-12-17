@@ -29,7 +29,7 @@ def _int_env(name: str, default: int) -> int:
 
 
 def _max_upload_bytes() -> int:
-    mb = _int_env("CAREERPROOF_MAX_UPLOAD_MB", 4)
+    mb = _int_env("CAREERPROOF_MAX_UPLOAD_MB", 12)
     if os.environ.get("VERCEL"):
         # Vercel Functions reject request bodies over 4.5 MB before the app sees them.
         mb = min(mb, 4)

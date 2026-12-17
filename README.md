@@ -203,9 +203,9 @@ What the configuration does:
 
 Vercel-specific behaviour:
 
-- **Uploads are limited to 4 MB.** Vercel Functions reject request bodies over 4.5 MB, so the default limit is 4 MB
-  everywhere, and on Vercel (`VERCEL` is set) a higher `CAREERPROOF_MAX_UPLOAD_MB` is capped at 4. Saved CV files (at most
-  4 MB) fit well inside MongoDB's 16 MB document limit.
+- **Uploads are limited to 12 MB.** Locally, the default limit is 12 MB. On Vercel (`VERCEL` is set), a higher
+  `CAREERPROOF_MAX_UPLOAD_MB` is capped at 4 MB because Vercel Functions reject request bodies over 4.5 MB. Saved CV files
+  fit within MongoDB's 16 MB document limit.
 - **Pages and assets come from the CDN.** The function handles `/api/*`. `/report`, `/cvs`, `/reports`, `/login` and other
   app routes fall back to `index.html`.
 - **Progress streaming works.** Vercel Python functions support streamed responses, so `/api/analyze/stream` reports each stage
@@ -272,7 +272,7 @@ Copy `backend/.env.example` to `backend/.env` or set environment variables. `MON
 | `ANTHROPIC_API_KEY` | (unset) | Key for the AI step. Read on the server only; never sent to the browser. |
 | `CAREERPROOF_LLM_MODEL` | `claude-opus-5-5` | Claude model used for the AI step. |
 | `CAREERPROOF_LLM_TIMEOUT` | `45` | Seconds before the AI step gives up (the baseline result is used). |
-| `CAREERPROOF_MAX_UPLOAD_MB` | `4` | Maximum CV file size. Capped at 4 on Vercel, whose functions accept at most 4.5 MB per request. |
+| `CAREERPROOF_MAX_UPLOAD_MB` | `12` | Maximum CV file size. Capped at 4 on Vercel, whose functions accept at most 4.5 MB per request. |
 | `CAREERPROOF_MAX_PDF_PAGES` | `15` | Maximum PDF pages. |
 | `CAREERPROOF_ALLOWED_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Browser origins allowed to call the API (CORS). |
 | `CAREERPROOF_FRONTEND_DIST` | `frontend/dist` | Where the built frontend is served from. |
